@@ -14,8 +14,12 @@ export default function Home() {
 	return (
 		<>
 			<header className='relative isolate overflow-hidden bg-wall lg:flex lg:min-h-[clamp(640px,46vw,920px)] lg:flex-col'>
-				<div className={`${GUTTER} flex flex-wrap items-center justify-between gap-x-6 pt-4 lg:justify-start lg:gap-x-10`}>
-					<p className='font-display text-2xl font-semibold'>Bartenders Hub</p>
+				<div
+					className={`${GUTTER} flex flex-wrap items-center justify-between gap-x-6 pt-4 lg:justify-start lg:gap-x-10`}
+				>
+					<p className='font-display text-2xl font-semibold'>
+						Bartenders Hub
+					</p>
 					<nav aria-label='Main' className='-mx-3 flex'>
 						{nav.map(({ href, label }) => (
 							<a
@@ -28,7 +32,9 @@ export default function Home() {
 						))}
 					</nav>
 				</div>
-				<div className={`${GUTTER} py-10 lg:flex lg:flex-1 lg:items-center lg:pt-6 lg:pb-[12vw]`}>
+				<div
+					className={`${GUTTER} py-10 lg:flex lg:flex-1 lg:items-center lg:pt-6 lg:pb-[12vw]`}
+				>
 					<div className='max-w-[32rem] lg:max-w-[27rem] xl:max-w-[32rem]'>
 						<h1 className='font-display text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[1.05] font-semibold text-balance'>
 							Great drinks, and the people who make them
@@ -83,14 +89,21 @@ export default function Home() {
 									{drink.description}
 								</p>
 								<ul className='mt-5 mb-4 space-y-1.5'>
-									{drink.ingredients.map(({ amount, item }) => (
-										<li key={item} className='flex gap-3'>
-											<span className='w-20 shrink-0 font-semibold tabular-nums'>
-												{amount}
-											</span>
-											<span className='min-w-0'>{item}</span>
-										</li>
-									))}
+									{drink.ingredients.map(
+										({ amount, item }) => (
+											<li
+												key={item}
+												className='flex gap-3'
+											>
+												<span className='w-20 shrink-0 font-semibold tabular-nums'>
+													{amount}
+												</span>
+												<span className='min-w-0'>
+													{item}
+												</span>
+											</li>
+										),
+									)}
 								</ul>
 								<details className='group mt-auto border-t border-cream/25'>
 									<summary className='flex min-h-11 cursor-pointer list-none items-center justify-between pt-2 font-semibold hover:text-amber [&::-webkit-details-marker]:hidden'>
@@ -137,7 +150,11 @@ export default function Home() {
 										{creator.name}
 									</h3>
 									<p>
-										{[creator.bar, creator.city, creator.year]
+										{[
+											creator.bar,
+											creator.city,
+											creator.year,
+										]
 											.filter(Boolean)
 											.join(', ')}
 									</p>
@@ -169,7 +186,9 @@ export default function Home() {
 			</main>
 
 			<footer className='bg-night'>
-				<div className={`${GUTTER} flex flex-wrap justify-between gap-x-6 gap-y-2 py-8 text-sand`}>
+				<div
+					className={`${GUTTER} flex flex-wrap justify-between gap-x-6 gap-y-2 py-8 text-sand`}
+				>
 					<p className='font-display text-xl font-semibold text-cream'>
 						Bartenders Hub
 					</p>
@@ -194,9 +213,29 @@ function Stools() {
 			<rect y='204' width='1440' height='16' fill='#1b0e12' />
 			{[120, 320, 520, 720, 920, 1120, 1320].map((x) => (
 				<g key={x} transform={`translate(${x} 0)`}>
-					<path d='M-34 92L-46 208M34 92L46 208M-41 160H41' stroke='#c4742f' strokeWidth='6' strokeLinecap='round' />
-					<rect x='-50' y='70' width='100' height='26' rx='12' fill={x === 720 ? '#f3a83f' : '#7c2531'} />
-					<rect x='-40' y='74' width='80' height='5' rx='2.5' fill='#fff' opacity='.3' />
+					<path
+						d='M-34 92L-46 208M34 92L46 208M-41 160H41'
+						stroke='#c4742f'
+						strokeWidth='6'
+						strokeLinecap='round'
+					/>
+					<rect
+						x='-50'
+						y='70'
+						width='100'
+						height='26'
+						rx='12'
+						fill={x === 720 ? '#f3a83f' : '#7c2531'}
+					/>
+					<rect
+						x='-40'
+						y='74'
+						width='80'
+						height='5'
+						rx='2.5'
+						fill='#fff'
+						opacity='.3'
+					/>
 				</g>
 			))}
 		</svg>
